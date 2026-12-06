@@ -1,0 +1,3 @@
+INCLUDE /home/eda/lib.defs
+DEFINE gf180mcuD_7t5v0 /home/eda/pdks/cc-open-pdk/gf180mcuD_7t5v0
+ASSIGN gf180mcuD_7t5v0 libMode nonShared

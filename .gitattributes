@@ -1,0 +1,21 @@
+# Normalise everything to LF: the payload of this repo is consumed by bash and
+# Tcl inside a Linux guest, where CRLF breaks interpreters ("$'\r': command not
+# found" and similar). Binary artefacts are marked so git never rewrites them.
+* text=auto eol=lf
+
+*.sh    text eol=lf
+*.tcl   text eol=lf
+*.defs  text eol=lf
+*.md    text eol=lf
+*.drf   text eol=lf
+*.lyp   text eol=lf
+*.gdb   text eol=lf
+*.txt   text eol=lf
+*.json  text eol=lf
+
+*.png   binary
+*.lnk   binary
+*.exe   binary
+*.rar   binary
+*.zip   binary
+*.dat   binary

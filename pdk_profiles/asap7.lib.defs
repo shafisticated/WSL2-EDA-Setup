@@ -1,0 +1,2 @@
+INCLUDE /home/eda/lib.defs
+INCLUDE /home/eda/pdks/asap7-custom-compiler/lib.defs

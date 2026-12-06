@@ -1,0 +1,3 @@
+INCLUDE /home/eda/lib.defs
+DEFINE sky130A_hd /home/eda/pdks/cc-open-pdk/sky130A_hd
+ASSIGN sky130A_hd libMode nonShared

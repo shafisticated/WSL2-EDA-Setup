@@ -1,0 +1,6 @@
+# Preserve the default eda libraries, then load the registered PDK libraries.
+INCLUDE /home/eda/lib.defs
+INCLUDE /home/eda/pdks/gt2n-custom-compiler/lib.defs
+INCLUDE /home/eda/pdks/asap7-custom-compiler/lib.defs
+INCLUDE /home/eda/pdks/freepdk45-custom-compiler/lib.defs
+INCLUDE /home/eda/pdks/cc-open-pdk/lib.defs

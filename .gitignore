@@ -1,0 +1,42 @@
+# =============================================================================
+# Repository for the WSL2 RHEL8 EDA toolchain docs, scripts and PDK assets.
+# Everything here is meant to be reproducible from the vendor media on D: and
+# from the documented scripts — so runtime output and kit binaries stay out.
+# =============================================================================
+
+# ---- runtime output (the tools write these into the working directory) ------
+*.log
+*.svf
+*.stdout
+*.strace
+fc_command.log
+fc_output.txt
+installer.log
+tmp/logs/
+
+# ---- Custom Compiler / kit generated state ---------------------------------
+synopsys_custom/
+.synopsys_custom/
+.synopsys_fc_gui/
+.ocad/                 # 1patch self-extraction cache
+__pycache__/
+*.pyc
+
+# ---- kit executables and archives (vendor media lives on D:) ---------------
+*.exe
+*.rar
+*.zip
+*.run
+Synopsys.src
+setting.ini
+
+# ---- licence material ------------------------------------------------------
+# The live licence and its durable copies live on the WSL host at
+# /opt/synopsys/license/ (see docs/eda, ledger §9). Repository copies are
+# evidence snapshots, not the served files.
+*.dat
+
+# ---- misc ------------------------------------------------------------------
+*.lnk
+Thumbs.db
+.DS_Store

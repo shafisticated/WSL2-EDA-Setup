@@ -1,0 +1,2 @@
+INCLUDE /home/eda/lib.defs
+INCLUDE /home/eda/pdks/gt2n-custom-compiler/lib.defs

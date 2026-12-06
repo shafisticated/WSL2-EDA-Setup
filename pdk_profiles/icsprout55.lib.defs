@@ -1,0 +1,3 @@
+INCLUDE /home/eda/lib.defs
+DEFINE icsprout55_hvt /home/eda/pdks/cc-open-pdk/icsprout55_hvt
+ASSIGN icsprout55_hvt libMode nonShared

@@ -1,0 +1,65 @@
+Setting environment variable "_SYNOPSYS_CUSTOM_ORIG_PYTHONPATH" to null value.
+Setting environment variable "OPENSSL_CONF" to null value.
+Setting environment variable "_SYNOPSYS_CUSTOM_ORIG_TK_LIBRARY" to null value.
+Setting environment variable "_SYNOPSYS_CUSTOM_ORIG_LD_LIBRARY_PATH" to null value.
+Setting environment variable "_SYNOPSYS_CUSTOM_ORIG_PYTHONHOME" to null value.
+Setting environment variable "_SYNOPSYS_CUSTOM_ORIG_ITCL_LIBRARY" to null value.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib64/libthread_db.so.1".
+Missing separate debuginfo for /opt/synopsys/tools/customcompiler/V-2023.12-SP1/linux64/lib/libssl.so.1.1
+Try: yum --enablerepo='*debug*' install /usr/lib/debug/.build-id/75/71fecaa9359007a541227f2e7bec060f85d2a8.debug
+Missing separate debuginfo for /opt/synopsys/tools/customcompiler/V-2023.12-SP1/linux64/lib/libcrypto.so.1.1
+Try: yum --enablerepo='*debug*' install /usr/lib/debug/.build-id/e4/9154302075e00819d85989c1f3b4dc82452df2.debug
+Missing separate debuginfo for /opt/synopsys/tools/customcompiler/V-2023.12-SP1/linux64/lib/libicui18n.so.60
+Try: yum --enablerepo='*debug*' install /usr/lib/debug/.build-id/26/4eb88cf034fc04a612b132d8ddac5b1624b574.debug
+Missing separate debuginfo for /opt/synopsys/tools/customcompiler/V-2023.12-SP1/linux64/lib/libicuuc.so.60
+Try: yum --enablerepo='*debug*' install /usr/lib/debug/.build-id/7f/1e97ff64e6289d136167743548fdf22f43eeaa.debug
+Missing separate debuginfo for /opt/synopsys/tools/customcompiler/V-2023.12-SP1/linux64/lib/libicudata.so.60
+Try: yum --enablerepo='*debug*' install /usr/lib/debug/.build-id/d3/fcaab83cc1bb1014f4810cc355e2e06125b6dd.debug
+Missing separate debuginfo for /opt/synopsys/tools/customcompiler/V-2023.12-SP1/linux64/lib/libX11.so.6
+Try: yum --enablerepo='*debug*' install /usr/lib/debug/.build-id/b3/dc957bb3f93872e72f2a2974984157247f6e65.debug
+Missing separate debuginfo for /opt/synopsys/tools/customcompiler/V-2023.12-SP1/linux64/lib/libharfbuzz.so.0
+Try: yum --enablerepo='*debug*' install /usr/lib/debug/.build-id/94/f2dd8203a3ea9049e59d48b53cfc2f661bb5f5.debug
+Missing separate debuginfo for /opt/synopsys/tools/customcompiler/V-2023.12-SP1/linux64/PyCellStudio/linux64/lib/libexpat.so.1
+Try: yum --enablerepo='*debug*' install /usr/lib/debug/.build-id/f3/9a6d7a955c31eebb0787a5dd2448a253056dce.debug
+Missing separate debuginfo for /opt/synopsys/tools/customcompiler/V-2023.12-SP1/linux64/lib/libX11-xcb.so.1
+Try: yum --enablerepo='*debug*' install /usr/lib/debug/.build-id/62/7905339f4bef158c643a6690c88184e89b964c.debug
+[New Thread 0x7fffc76e6700 (LWP 44952)]
+[New Thread 0x7fffc6ee5700 (LWP 44953)]
+[Thread 0x7fffc76e6700 (LWP 44952) exited]
+[Thread 0x7fffc6ee5700 (LWP 44953) exited]
+[New Thread 0x7fffc6ee5700 (LWP 44954)]
+[New Thread 0x7fffedeab700 (LWP 44955)]
+[Detaching after fork from child process 44956]
+[New Thread 0x7fffbf7ff700 (LWP 45040)]
+[New Thread 0x7fffbeffe700 (LWP 45041)]
+[New Thread 0x7fffbe7fd700 (LWP 45042)]
+[Detaching after vfork from child process 45043]
+[Thread 0x7fffbe7fd700 (LWP 45042) exited]
+[New Thread 0x7fffbe7fd700 (LWP 45047)]
+[New Thread 0x7fffbdffc700 (LWP 45048)]
+[Detaching after vfork from child process 45049]
+[Detaching after vfork from child process 45050]
+[New Thread 0x7fffabbff700 (LWP 45051)]
+[New Thread 0x7fffab3fe700 (LWP 45052)]
+[New Thread 0x7fffaabfd700 (LWP 45053)]
+[Detaching after vfork from child process 45054]
+
+Thread 1 "custom_compiler" received signal SIGSEGV, Segmentation fault.
+0x0000000000000000 in ?? ()
+#0  0x0000000000000000 in ?? ()
+#1  0x0000000013e49637 in SNPSee_28fbabe35f8af4fdd99d0beec91967cc ()
+#2  0x0000000013e71fa6 in SNPSee_2b3483c8f62ab65e96bb6f65ccf438e4 ()
+#3  0x0000000013e48b0c in SNPSee_3762ea947d7cd4c20fc40ca9c9347563 ()
+#4  0x0000000013e6d7a9 in SNPSee_2f76e3b6377bb3ed394d6274f8ecdcf5 ()
+#5  0x0000000013e58760 in SNPSee_8521bdb78eecf2b08b0d8ca8f85a0bb6 ()
+#6  0x0000000013e5972d in SNPSee_f28f24b8c84ac8f6e02e0b03bcd33aa8 ()
+#7  0x0000000013e3fcda in SNPSee_5e54eaa1df739f6ed4c1ff24a0986ee6 ()
+#8  0x0000000013e3ffff in SNPSee_058778405d2a6c04ddd18247ba7f440f ()
+#9  0x0000000013e4078a in SNPSee_4339c3fcb642499431e6499fc1f819f1 ()
+#10 0x0000000013e39909 in SNPSee_a10369bdf7c5916ddd6866ce7e2e861c ()
+#11 0x0000000013e3a76f in SNPSee_00b1acee80c770570cd75f9efbe24cca ()
+#12 0x0000000013e3b405 in SNPSee_ba11b1edbd04051f5bb81b1861cdf84a ()
+#13 0x00000000138ba822 in SNPSee_5b02d5ecdf81755716e196ab6cc060d263c50f624122c0a8611e37fa9bc2efe08ef0d86bc0654f05f818041fefeaf206d8c8bab952ad875f48dd456f1e76c2d2c43458ac617788ed ()
+#14 0x00000000138ba9e0 in SNPSee_5b02d5ecdf81755716e196ab6cc060d263c50f624122c0a8d4ea8ee0ac03d3a59772d196add5ef77683a7a4e434bcebfe466f803217485cd2a8e677471ddf962b9c78c10a56d65306105eaf37cf8eaa6e0e95777ff39a940bf734b2bb5e8e1879874bfb0ee38505eb6e1fccae6719412 ()
+=> 0x0:	Cannot access memory at address 0x0

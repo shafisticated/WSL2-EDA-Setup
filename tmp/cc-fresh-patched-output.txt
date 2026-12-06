@@ -1,0 +1,9 @@
+FlexNet Licensing checkout error: No such feature exists.
+Feature:       CustomInfrastructure
+License path:  28000@localhost:
+FlexNet Licensing error:-5,412
+license file(s):  28000@localhost
+[SCL] SCL trace is enabled.
+get display error
+[SCL] 12/06/2026 05:20:20 PID:26053 Client:sinner Authorization failed CustomInfrastructure 2023.12
+Error: Neither an editor nor a viewer license is available. (LICENSE-010)

@@ -1,0 +1,3 @@
+INCLUDE /home/eda/lib.defs
+DEFINE ihp_sg13g2_stdcell /home/eda/pdks/cc-open-pdk/ihp_sg13g2_stdcell
+ASSIGN ihp_sg13g2_stdcell libMode nonShared
