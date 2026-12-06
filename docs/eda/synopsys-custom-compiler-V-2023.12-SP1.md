@@ -4,7 +4,7 @@ vendor: Synopsys
 tool: Custom Compiler
 version: V-2023.12-SP1
 platform: RHEL 8.10 (WSL2)
-status: verified
+status: broken
 last-verified: 2026-12-06
 ---
 
@@ -213,6 +213,38 @@ when exited normally.
 > Note: the shipped idle watchdog `auxx/watchdog/watchdog` is a stub
 > (`exec: exec-python-2.6.2: not found`), so it is not what closes the session — the timeout
 > variable is.
+
+### Licence server startup order (critical, measured 2026-12-06)
+
+`snpslmd` validates the licence-file **fingerprint once, at daemon start**. The working licence is
+the stock file plus three appended feature blocks, so its fingerprint no longer matches the
+generated one:
+
+```text
+(snpslmd) Valid SSS feature found.INVALID license file fingerprint.
+...
+$ lmutil lmdiag -c 28000@localhost CustomInfrastructure
+This license cannot be checked out because:
+Checkout request rejected by vendor-defined checkout filter.
+FlexNet Licensing error:-53,147
+```
+
+Symptoms are misleading: `lmstat` still lists all 2873 features and even reports
+`Users of CustomInfrastructure: (Total of 99 licenses issued)`, while every checkout is refused. The
+tool then fails with `LICENSE-010` and its own probe exits 10 — looking like a client problem when
+the rejection happens server-side.
+
+`lmreread` does **not** re-validate the fingerprint. The order that works:
+
+1. start `lmgrd` on the **stock** licence (`assets/scl2025-stock.dat`, valid fingerprint),
+2. swap in the working licence (`assets/scl2025-with-cc.dat`),
+3. `lmreread`.
+
+`scripts/wsl-scl-license-server.sh start` now performs exactly this order and finishes with a real
+checkout probe (`lmdiag … CustomInfrastructure`), so a broken state is reported instead of silently
+served. Restarting the daemon directly on the transplanted file is the failure mode — it is what
+happened after a `wsl --shutdown`, and it is why the GUI stopped launching after the disk prune even
+though nothing about the licence had changed.
 
 Historical probes before installing libxkbcommon-x11 follow. The current blocker is recorded in §5.1.
 
@@ -1680,3 +1712,31 @@ inspected.
 | Date | Change |
 |---|---|
 | 2026-12-06 | Added `ccstart -tech <id>` with isolated library definitions and startup palette selection. |
+
+### License checkout regression after WSL startup
+
+At 17:30 on 2026-12-06, `ccstart -tech gt2n` exited before opening the
+home window. The GUI log ended at the invocation banner. To capture the
+process's terminal output and remove the PDK startup inputs, ran from
+`/home/eda`:
+
+```bash
+export SNPSLMD_LICENSE_FILE=28000@localhost FLEXLM_DIAGNOSTICS=3
+timeout 15s script -qec '/opt/synopsys/tools/customcompiler/V-2023.12-SP1/bin/custom_compiler -gui true -batch true -command "puts CC_SMOKE_OK" -log /tmp/cc-launch-diagnostic.log' /dev/null
+```
+
+Expected `CC_SMOKE_OK`. Observed `LICENSE-010` and FlexNet `-53,147`
+for `CustomInfrastructure`: checkout rejected by the vendor-defined filter.
+`lmstat -c 28000@localhost -a` reported the daemon up and the feature
+advertised. At the matching timestamp, `/var/tmp/lmgrd-scl2025.log`
+reported `DENIED: CustomInfrastructure - excluded by SSS. All RK's excluded.`
+The daemon startup log at 17:04:53 reports `Valid SSS feature found.INVALID
+license file fingerprint.` This preceded the first checkout denial at
+17:05:02. The active configuration is `/opt/synopsys/license/scl2025.dat`
+and matches the ledger. Recovery requires a valid Synopsys license source
+with a Custom Compiler entitlement.
+
+| Date | Change |
+|---|---|
+| 2026-12-06 | Diagnosed the launch regression as a server-side license checkout rejection. No launcher or license configuration change. |
+| 2026-12-06 | Traced the rejection to an invalid license file fingerprint reported during daemon startup. Host ledger matched all 41 managed files. |

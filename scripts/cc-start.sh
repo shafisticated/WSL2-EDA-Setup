@@ -77,6 +77,22 @@ fi
 if ! "$LMBIN/lmstat" -a -c "$SNPSLMD_LICENSE_FILE" 2>/dev/null | grep -q 'snpslmd: UP'; then
   bash "$HERE/wsl-scl-license-server.sh" start
 fi
+# A listed feature is not a grantable one: a daemon started on an edited licence
+# lists everything and rejects every checkout with -53,147. Ask for a real checkout.
+# The positive marker is required — a stopped daemon prints neither a grant nor the
+# rejection, so "not rejected" alone would be a false pass.
+licence_grants() {
+  local out
+  out=$("$LMBIN/lmutil" lmdiag -c "$SNPSLMD_LICENSE_FILE" CustomInfrastructure 2>&1) || return 1
+  printf '%s\n' "$out" | grep -q 'cannot be checked out' && return 1
+  printf '%s\n' "$out" | grep -qiE 'floating license|node-locked license' || return 1
+  return 0
+}
+if ! licence_grants; then
+  echo "licence lists CustomInfrastructure but rejects checkout — restarting the service"
+  bash "$HERE/wsl-scl-license-server.sh" start
+  licence_grants || { echo "error: licence still rejects CustomInfrastructure checkout" >&2; exit 1; }
+fi
 if ! "$LMBIN/lmstat" -f CustomInfrastructure -c "$SNPSLMD_LICENSE_FILE" 2>/dev/null | grep -q 'Users of CustomInfrastructure:'; then
   echo "error: CustomInfrastructure is unavailable on $SNPSLMD_LICENSE_FILE" >&2
   exit 1

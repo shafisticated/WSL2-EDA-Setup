@@ -106,6 +106,23 @@ assert_eq "features served" "$("$LMUTIL" lmstat -a -c 28000@localhost 2>/dev/nul
 for f in CustomInfrastructure CustomCompiler CustomDesigner; do
   assert_eq "licence has $f" "$(grep -c "^INCREMENT $f " "$LICENCE")" "1"
 done
+# A listed feature is not a grant. snpslmd validates the file fingerprint at start, so a
+# daemon started on the edited licence lists everything and refuses checkout (-53,147).
+# The check must require a POSITIVE answer: a stopped daemon prints neither a grant nor the
+# rejection, so looking only for the rejection string would pass vacuously.
+lic_grants() {
+  local out
+  out=$("$LMUTIL" lmdiag -c 28000@localhost CustomInfrastructure 2>&1) || return 1
+  printf '%s\n' "$out" | grep -q 'cannot be checked out' && return 1
+  printf '%s\n' "$out" | grep -qiE 'floating license|node-locked license' || return 1
+  return 0
+}
+if ! lic_grants; then
+  say "    licence lists the feature but does not grant it — restarting the service"
+  bash "$LIC_SVC" start >>"$LOG" 2>&1 || true
+  lic_grants || fail "CustomInfrastructure is still rejected after a clean restart"
+fi
+say "    ok   CustomInfrastructure can actually be checked out (lmdiag)"
 pass
 fi
 

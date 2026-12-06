@@ -26,7 +26,7 @@ requirement, not a preference.
 | [00-host-wsl-rhel8.md](00-host-wsl-rhel8.md) | host platform, resources, hostid, limits, GUI, **§9 mutation ledger** | — | RHEL 8.10 | `verified` |
 | [synopsys-scl-2026.03.md](synopsys-scl-2026.03.md) | Common Licensing (SCL) | Synopsys | 2026.03_USL_1.0 | `installed` (daemon not usable) |
 | [synopsys-scl-2025.03.md](synopsys-scl-2025.03.md) | Common Licensing (SCL) — serving, `LD_PRELOAD` shim | Synopsys | 2025.03 | `verified` |
-| [synopsys-custom-compiler-V-2023.12-SP1.md](synopsys-custom-compiler-V-2023.12-SP1.md) | Custom Compiler | Synopsys | V-2023.12-SP1 | `verified` (licence checkout + GUI home window) |
+| [synopsys-custom-compiler-V-2023.12-SP1.md](synopsys-custom-compiler-V-2023.12-SP1.md) | Custom Compiler | Synopsys | V-2023.12-SP1 | `broken` (license checkout rejected) |
 | [synopsys-primewave-V-2023.12-SP1.md](synopsys-primewave-V-2023.12-SP1.md) | PrimeWave Design Environment (companion to Custom Compiler) | Synopsys | V-2023.12-SP1 | `installed` (not yet launched) |
 | [synopsys-fusion-compiler-vX-2025.06-SP3.md](synopsys-fusion-compiler-vX-2025.06-SP3.md) | Fusion Compiler | Synopsys | X-2025.06-SP3 | `verified` (licence checkout, batch Tcl, interactive GUI and mouse input) |
 | [cadence-virtuoso-ic25.1.md](cadence-virtuoso-ic25.1.md) | Virtuoso Studio | Cadence | IC25.1 (25.10.060) | `prepared` (media pending) |

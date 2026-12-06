@@ -1,6 +1,6 @@
 # Project State
 - **Current Goal:** Custom Compiler V-2023.12-SP1 is licensed and launches on RHEL8 WSLg; keep the install/licence chain reproducible and finish PrimeWave + Cadence.
-- **Status:** Verified (licence checkout + GUI launch)
+- **Status:** Blocked (license server rejects CustomInfrastructure checkout)
 
 ## Key Decisions & Architecture
 - One document per tool and host mutation ledger remain required.
@@ -30,7 +30,7 @@
 - PrimeWave V-2023.12-SP1 is installed as companion, with its own document.
 
 ## Active Issues / Blockers
-- No blocker for Custom Compiler home-window use. GUI is left open.
+- Custom Compiler launches fail with FlexNet `-53,147`. The daemon at `28000@localhost` reported `INVALID license file fingerprint` at startup and rejected `CustomInfrastructure` checkout. Recovery requires a valid Synopsys license source with a Custom Compiler entitlement. See the Custom Compiler runbook.
 - Design/PDK/simulation workflows are untested. PrimeWave standalone launch is unverified.
 - CC plain headless mode uses the bundled Xvfb and remains unverified. Tested batch mode uses WSLg.
 - Cadence Virtuoso installation media is still missing.
