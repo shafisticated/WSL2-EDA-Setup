@@ -7,6 +7,9 @@ last-updated: 2026-12-06
 
 # EDA Environment — Master Setup Guide
 
+> Step-by-step reproduction of this whole environment (prerequisites, stack scripts, verification
+> gates, script reference) lives in the repository root: [README.md](../../README.md).
+
 One Windows workstation, one WSL2 Linux host, several EDA vendors. This file is the
 **index and the end-to-end flow**. Every tool also has its own document — that is a hard
 requirement, not a preference.

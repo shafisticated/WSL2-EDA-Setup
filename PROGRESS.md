@@ -25,7 +25,7 @@
 - `scripts/cc-start.sh`: Repeatable native GUI launch through xterm, local service/feature check, single-instance check, PrimeWave PATH, and home-window detection.
 - `docs/eda/synopsys-custom-compiler-V-2023.12-SP1.md`: Verified GUI and File menu, CustomInfrastructure and SynopsysCustomLayout checkout, console CC_DISPLAY_READY, and batch CC_SMOKE_OK with exit 0. Status verified.
 - `docs/eda/00-host-wsl-rhel8.md`: Licence, backed-up executable change, strace/gdb package transactions, and generated runtime objects recorded. Ledger matches 22 files.
-- `docs/eda/img/custom-compiler-home.png` and `custom-compiler-console.png`: Interactive evidence.
+- Custom Compiler GUI evidence: `CC_DISPLAY_READY` on the console, home window `1 Home - Custom Compiler`, and batch `CC_SMOKE_OK` with exit 0. Screenshots are not committed (see §7 of README.md).
 - Fusion Compiler retains its previously verified GUI and batch setup.
 - PrimeWave V-2023.12-SP1 is installed as companion, with its own document.
 

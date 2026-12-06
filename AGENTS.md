@@ -109,6 +109,7 @@ troubleshooting work. It defines the end-to-end flow and the documentation contr
 ## Layout
 
 ```
+README.md                     reproducible setup walkthrough — start here
 AGENTS.md                     these rules
 docs/eda/README.md            master index + end-to-end flow
 docs/eda/00-host-wsl-rhel8.md host platform runbook (shared)

@@ -437,7 +437,7 @@ alone. What breaks it is resizing / window management:
 
 | Action | Result |
 |---|---|
-| launch, untouched | full UI renders correctly — menus, tool palette, Hierarchy, `Layout` view tab, View Settings, Console/Script Editor ([img/fusion-compiler-gui.png](img/fusion-compiler-gui.png)) |
+| launch, untouched | full UI renders correctly — menus, tool palette, Hierarchy, `Layout` view tab, View Settings, Console/Script Editor |
 | one programmatic resize (`MoveWindow` 1300×860 → 1400×900) | still renders correctly |
 | simulated interactive drag: 24 rapid resizes in ~2 s | content disappears/degrades; the window shows vertical stripe garbage (other windows' pixels sampled with the wrong stride); the window also does not stay where it is placed |
 

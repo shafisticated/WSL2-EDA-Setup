@@ -1344,8 +1344,9 @@ Information: Feature 'SynopsysCustomLayout' checked out. (LICENSE-003)
 CC_DISPLAY_READY
 ```
 
-Evidence is saved in img/custom-compiler-home.png and
-img/custom-compiler-console.png. A bounded smoke test ran:
+Evidence: the console printed `CC_DISPLAY_READY` and the home window title
+`1 Home - Custom Compiler` was present for the session. Screenshots are not kept in the repository
+(they date quickly); the command output above is the durable evidence. A bounded smoke test ran:
 
 ```bash
 SNPSLMD_LICENSE_FILE=28000@localhost PATH=/opt/synopsys/tools/primewave/V-2023.12-SP1/bin:$PATH timeout 35 /opt/synopsys/tools/customcompiler/V-2023.12-SP1/bin/custom_compiler -gui true -batch true -command 'puts CC_SMOKE_OK' -log /mnt/e/Personal/WSL-EDA-Setup/tmp/cc-ready-batch.log
