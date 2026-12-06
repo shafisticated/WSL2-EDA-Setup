@@ -22,6 +22,19 @@ synopsys_custom/
 __pycache__/
 *.pyc
 
+# ---- deliberately NOT tracked ----------------------------------------------
+# Vendor media, staged PDK trees and downloaded kits are far too large for git
+# and are reproducible from D: with the scripts in §6 of README.md or from the
+# upstream repositories listed in the tool runbooks. The *sources* that the
+# product needs at startup are tracked instead:
+#   pdk_profiles/*.lib.defs   one technology per file (installed to /home/eda/cc-config)
+#   display/<tech>/           collected layer palettes      (installed to /home/eda/display)
+media/
+pdks/
+panels/
+*.spf
+*.spf.part[0-9][0-9]
+
 # ---- kit executables and archives (vendor media lives on D:) ---------------
 *.exe
 *.rar
