@@ -199,6 +199,11 @@ Three things are required. Each was learned from a distinct failure:
 3. **`custom_shell` must carry the legacy-HAL display correction** (md5 `58dd234a…`), otherwise
    the process dies before its window (cause and patch in §5.4 / `wsl-cc-display-fix.sh`).
 
+The library definitions and startup Tcl are read from **ext4**, not the repository: `ccstart`
+resolves `$HOME/cc-config/{pdk_lib.defs,cc-pdk-display.tcl,pdk_profiles/*}`, installed by
+`scripts/wsl-install-runtime.sh`. A launch must never pass a `/mnt/e` path to the tool (9p read on
+every start, and it fails if the Windows drive is unavailable).
+
 One command does all three:
 
 ```bash

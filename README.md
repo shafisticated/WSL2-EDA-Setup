@@ -226,6 +226,7 @@ exists in any licence on the host and what the daemon serves.
 | `scripts/cc-install-stack.sh` | new host or corrupted trees | stages media, installs installer + both products, asserting checksums and sizes |
 | `scripts/cc-postinstall-stack.sh` | after any patch/licence change | patch + display fix, licence, tool/GUI probe, Fusion regression |
 | `scripts/cc-stack-lib.sh` | — | shared paths, expected hashes, `banner/pass/fail/assert/summary`; sourced only |
+| `scripts/wsl-install-runtime.sh` | after editing anything the product reads at startup | copies `lib.defs`, `pdk_lib.defs`, `pdk_profiles/`, `cc-pdk-display.tcl` to `/home/eda/cc-config` and the launchers to `/home/eda/bin` (ext4), so the tool never reads its config over 9p |
 | `scripts/cc-start.sh` | every session | licence up, display fix, single instance, console launch, window wait |
 | `scripts/fc-start.sh` | Fusion sessions | same contract for Fusion Compiler (`fcstart`, `fclic`) |
 | `scripts/wsl-scl-license-server.sh` | after a WSL restart | start/stop/status of the licence service |
@@ -283,8 +284,20 @@ definition files and layer-display resources:
 | `pdk_profiles/<tech>.lib.defs` | one technology only — `gt2n`, `asap7`, `freepdk45`, `sky130a`, `gf180mcud`, `ihp-sg13g2`, `icsprout55` |
 | `lib.defs` | vendor sample include (`INCLUDE $SYNOPSYS_CUSTOM_INSTALL/samples/lib.defs`); `$SYNOPSYS_CUSTOM_INSTALL` is set by the tool wrapper to `<root>/auxx` |
 | `display/<tech>/` | palettes: `.drf` (ASAP7, FreePDK45), `.lyp` (SKY130, GF180, IHP), `.tcl` (GT2N) |
-| `scripts/cc-pdk-display.tcl` | loaded by the launcher; loads the palette with `dr::loadDisplayResources` or `source` |
+| `scripts/cc-pdk-display.tcl` | loaded by the launcher via `-tcl`; loads the palette with `dr::loadDisplayResources` or `source` |
 | `scripts/cc-import-pdk-abstracts.sh` | imports the abstract cell libraries |
+
+**Runtime location (ext4, not the repo).** Custom Compiler is started with `-libDefFile` and `-tcl`,
+so those files must not be read over 9p. `scripts/wsl-install-runtime.sh` installs the runtime set:
+
+```
+/home/eda/cc-config/lib.defs, pdk_lib.defs, cc-pdk-display.tcl, pdk_profiles/*
+/home/eda/bin/cc-start.sh, fc-start.sh, wsl-cc-display-fix.sh, wsl-scl-license-server.sh
+```
+
+The `ccstart`/`fcstart`/`fclic` aliases execute from `/home/eda/bin`; `cc-start.sh` resolves its config
+from `$HOME/cc-config` and falls back to the repository only for development. The repository stays the
+source of truth — edit here, then re-run the installer. All copied files are recorded in host ledger §9.1.
 
 ```bash
 bash scripts/cc-start.sh -tech gt2n      # GT2N only, with its layer palette

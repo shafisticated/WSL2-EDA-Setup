@@ -11,6 +11,16 @@ usage() {
 }
 
 lib_defs="$HERE/../pdk_lib.defs"
+# Runtime copies live on ext4 (scripts/wsl-install-runtime.sh): the tool must not read its
+# library definitions or startup Tcl over 9p. Fall back to the repository for development.
+if [ -d "$HOME/cc-config" ]; then
+  CFG=$HOME/cc-config
+  lib_defs="$CFG/pdk_lib.defs"
+  DISPLAY_TCL="$CFG/cc-pdk-display.tcl"
+else
+  CFG="$HERE/.."
+  DISPLAY_TCL="$HERE/cc-pdk-display.tcl"
+fi
 tech=all
 export CC_START_PALETTE=
 if (( $# )); then
@@ -38,7 +48,7 @@ if (( $# )); then
     echo "error: cannot read $CC_START_PALETTE" >&2
     exit 1
   fi
-  lib_defs="$HERE/../pdk_profiles/$tech.lib.defs"
+  lib_defs="$CFG/pdk_profiles/$tech.lib.defs"
 fi
 export CC_START_TECH="$tech"
 
@@ -100,7 +110,7 @@ fi
 
 cd -- "$HOME"
 console=(xterm -iconic -T "Custom Compiler console" -e "$D/bin/custom_compiler"
-  -gui true -libDefFile "$lib_defs" -tcl "$HERE/cc-pdk-display.tcl" -log /tmp/cc-gui.log)
+  -gui true -libDefFile "$lib_defs" -tcl "$DISPLAY_TCL" -log /tmp/cc-gui.log)
 if dbus-send --session --print-reply --dest=org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus.ListNames >/dev/null 2>&1; then
   setsid -f "${console[@]}" </dev/null >/dev/null 2>&1
 else

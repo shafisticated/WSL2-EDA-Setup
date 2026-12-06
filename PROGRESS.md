@@ -10,6 +10,7 @@
 
 ## Completed Work
 - Added `ccstart -tech <id>` to select one PDK and load its available Custom Compiler palette from /home/eda/display. Batch checks verified all seven library profiles and one packet each for GT2N, ASAP7, and FreePDK45. Host ledger matches 44 files.
+- Runtime files moved off 9p: `/home/eda/cc-config` (lib.defs, pdk_lib.defs, cc-pdk-display.tcl, pdk_profiles) and `/home/eda/bin` (cc-start, fc-start, wsl-cc-display-fix, wsl-scl-license-server) installed by `scripts/wsl-install-runtime.sh`; aliases repointed. The product no longer reads config or Tcl from `/mnt/e`. Ledger 55 files.
 - Copied the verified PDK palette collection to /home/eda/display and recorded hashes in the host ledger.
 - Collected upstream PDK display resources and recorded their formats in display/README.md.
 - Fixed FreePDK45 dcont PCell module lookup in ccstart. Verified a read-only PMOS layout open in batch.
