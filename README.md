@@ -195,6 +195,15 @@ bash scripts/wsl-scl-license-server.sh status    # alias: fclic
 bash scripts/wsl-scl-smoke-test.sh               # exit 0 only on a real checkout
 ```
 
+**Never start `lmgrd` directly on the working licence.** `snpslmd` validates the licence-file
+fingerprint once, at start; the working licence is stock plus three appended feature blocks, so a
+direct start logs `INVALID license file fingerprint` and then rejects every checkout with
+`FlexNet -53,147` while still *listing* all 2873 features — the tool then reports a misleading
+client-side `LICENSE-010`. `lmreread` does not re-validate, so the start script does:
+stock licence → `lmgrd` → swap in `scl2025-with-cc.dat` → `lmreread` → `lmdiag` checkout probe.
+`cc-start.sh` performs the same probe and restarts the service in that order if it ever finds the
+broken state. Full explanation: CC runbook, "Licence server startup order".
+
 The served licence is `/opt/synopsys/license/scl2025.dat`. Durable copies of every artefact used to
 build it (stock licence, served licence, signed keygen output, keygen inputs) are in
 `/opt/synopsys/license/assets/` with a `MANIFEST.txt` of md5s; `scripts/wsl-cc-licence-assets.sh`

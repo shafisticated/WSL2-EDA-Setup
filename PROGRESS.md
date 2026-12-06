@@ -30,7 +30,18 @@
 - PrimeWave V-2023.12-SP1 is installed as companion, with its own document.
 
 ## Active Issues / Blockers
-- Custom Compiler launches fail with FlexNet `-53,147`. The daemon at `28000@localhost` reported `INVALID license file fingerprint` at startup and rejected `CustomInfrastructure` checkout. Recovery requires a valid Synopsys license source with a Custom Compiler entitlement. See the Custom Compiler runbook.
+- ~~Custom Compiler launches fail with FlexNet `-53,147`~~ **fixed 2026-12-06.** Cause: `snpslmd`
+  validates the licence-file fingerprint **once, at daemon start**; the working licence is stock +
+  three appended blocks, so its fingerprint no longer matches. A daemon started directly on that file
+  logs `INVALID license file fingerprint` and then rejects every checkout with
+  `-53,147` ("vendor-defined checkout filter") while `lmstat` still lists all 2873 features — which
+  is why the tool reported a client-side `LICENSE-010`. It appeared after a `wsl --shutdown` because
+  the restart skipped the earlier `lmreread` path.
+  **Prevention (in code):** `wsl-scl-license-server.sh start` now starts on the stock licence, swaps
+  in `scl2025-with-cc.dat`, runs `lmreread`, and finishes with a real `lmdiag` checkout probe (exits
+  1 if the licence is listed but not grantable). `cc-start.sh` and `cc-postinstall-stack.sh` (stage G)
+  probe the same way and restart the service through that order before giving up. Verified by
+  reproducing the broken state: direct start → checkout REJECTED → `ccstart` repaired it → granted.
 - Design/PDK/simulation workflows are untested. PrimeWave standalone launch is unverified.
 - CC plain headless mode uses the bundled Xvfb and remains unverified. Tested batch mode uses WSLg.
 - Cadence Virtuoso installation media is still missing.
@@ -39,3 +50,4 @@
 ## Next Steps
 1. Use the running Custom Compiler GUI, or launch from PowerShell with `wsl -d RHEL8 -u eda -- bash /mnt/e/Personal/WSL-EDA-Setup/scripts/cc-start.sh`.
 2. When requested, configure a PDK and verify a real design workflow.
+3. After any `wsl --shutdown`, start the licence service through `wsl-scl-license-server.sh start` (or simply `ccstart`) — never by launching `lmgrd` directly on the edited licence.
