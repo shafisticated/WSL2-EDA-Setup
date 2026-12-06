@@ -53,3 +53,7 @@ setting.ini
 *.lnk
 Thumbs.db
 .DS_Store
+
+# ---- licence and vendor binary (untracked; history still holds them) ---
+*.lic
+tmp/media-review/SynopsysMonoSlayer/
